@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Laundry Verdict — In-Unit vs Common-Room Laundry Judge for Landlords</title>
+<meta name="description" content="Should you add laundry? Price in-unit machines vs a common coin room vs none — premium rent, faster fills, utilities, maintenance and replacement reserves, all in one honest NPV.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-32.png">
+<meta name="theme-color" content="#090909">
+<style>
+:root{
+  --bg:#090909; --surface:#111111; --surface2:#181818; --text:#F6F1E3;
+  --muted:#B9B09A; --accent:#D4AF37; --accent2:#7A5C1E; --line:#3A2F14;
+  --good:#D4AF37; --bad:#C96A4A; --radius:4px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 60px}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.68rem;color:var(--accent);text-align:center;margin-top:18px}
+h1{font-size:clamp(2.2rem,6vw,3.8rem);text-align:center;margin:.15em 0 .05em;line-height:1.05;font-weight:700}
+h1 .gold{color:var(--accent)}
+.tagline{text-align:center;color:var(--muted);font-style:italic;max-width:640px;margin:6px auto 0}
+.rule{height:4px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:22px auto;max-width:720px}
+.rule.thin{height:2px;opacity:.6}
+.hero{position:relative;background:var(--surface);border:2px solid var(--accent);padding:26px 22px;text-align:center;margin-top:8px}
+.hero::before,.hero::after{content:"❖";position:absolute;color:var(--accent);font-size:1.1rem}
+.hero::before{top:6px;left:10px}.hero::after{bottom:6px;right:10px}
+.seal{display:inline-block;border:3px double var(--accent);color:var(--accent);padding:10px 26px;font-size:clamp(1.2rem,4vw,1.9rem);letter-spacing:.12em;text-transform:uppercase;background:#000}
+.hero-num{font-size:clamp(2.6rem,8vw,4.6rem);color:var(--accent);font-weight:700;line-height:1.05;margin:14px 0 2px}
+.hero-sub{color:var(--muted);max-width:620px;margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);padding:20px;position:relative}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent2),var(--accent),var(--accent2))}
+.card h2{margin:2px 0 12px;font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+label b{color:var(--text);float:right;font-size:1rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=text],input[type=number]{width:100%;background:#000;border:1px solid var(--line);color:var(--text);padding:9px;font-family:inherit;font-size:1rem}
+select{width:100%;background:#000;border:1px solid var(--line);color:var(--text);padding:9px;font-family:inherit}
+.btn{display:inline-block;background:linear-gradient(180deg,#E8C95C,var(--accent) 55%,#A8842A);color:#000;border:none;padding:12px 22px;font-family:inherit;font-weight:700;letter-spacing:.06em;cursor:pointer;font-size:.95rem;text-transform:uppercase}
+.btn.ghost{background:#000;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:8px 14px;font-size:.8rem}
+.btn:active{transform:translateY(1px)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:8px 6px;border-bottom:1px solid #262626;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--accent);letter-spacing:.05em;text-transform:uppercase;font-size:.72rem}
+tr.win td{color:var(--accent);font-weight:700}
+.bar-row{display:grid;grid-template-columns:130px 1fr 92px;gap:10px;align-items:center;margin:9px 0;font-size:.88rem}
+.bar-track{background:#000;height:20px;border:1px solid var(--line)}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.bar-fill.neg{background:linear-gradient(90deg,#6E3524,var(--bad))}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.note{font-size:.82rem;color:var(--muted);font-style:italic}
+.big{font-size:1.5rem;color:var(--accent);font-weight:700}
+.kv{display:flex;justify-content:space-between;border-bottom:1px solid #262626;padding:7px 0;font-size:.95rem}
+.kv span:last-child{color:var(--accent);font-weight:700}
+textarea{width:100%;min-height:120px;background:#000;color:var(--text);border:1px solid var(--line);padding:10px;font-family:inherit}
+.saved-item{border:1px solid var(--line);padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surface2)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">The Bull Brew · Daily Tool № 86</div>
+  <h1>The Laundry <span class="gold">Verdict</span></h1>
+  <p class="tagline">Tenants pay more for laundry — but machines eat plumbing, water, repairs and replacements. Price all three roads honestly before you buy a single washer.</p>
+  <div class="rule"></div>
+
+  <div class="hero">
+    <div class="seal" id="seal">—</div>
+    <div class="hero-num" id="heroNum">$0</div>
+    <p class="hero-sub" id="heroSub">Run the numbers.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>The Building</h2>
+      <label>Units in the building <b id="v-units"></b></label>
+      <input type="range" id="units" min="1" max="40" step="1" value="6">
+      <label>Market rent per unit ($/mo) <b id="v-rent"></b></label>
+      <input type="range" id="rent" min="600" max="3500" step="25" value="1450">
+      <label>Turnover rate (% of units / yr) <b id="v-turn"></b></label>
+      <input type="range" id="turn" min="10" max="100" step="5" value="50">
+      <label>Hold period (years) <b id="v-hold"></b></label>
+      <input type="range" id="hold" min="3" max="15" step="1" value="7">
+      <label>Discount rate (%) <b id="v-disc"></b></label>
+      <input type="range" id="disc" min="0" max="12" step="0.5" value="6">
+
+      <h2 style="margin-top:22px">Presets</h2>
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <div class="card">
+      <h2>The Three Roads</h2>
+      <label>Rent premium — in-unit laundry ($/unit/mo) <b id="v-premIn"></b></label>
+      <input type="range" id="premIn" min="0" max="200" step="5" value="75">
+      <label>Rent premium — common room ($/unit/mo) <b id="v-premCom"></b></label>
+      <input type="range" id="premCom" min="0" max="150" step="5" value="25">
+      <label>Coin / card revenue — common room ($/unit/mo) <b id="v-coin"></b></label>
+      <input type="range" id="coin" min="0" max="120" step="2" value="38">
+      <label>Install cost — in-unit, per unit ($) <b id="v-instIn"></b></label>
+      <input type="range" id="instIn" min="1200" max="7000" step="100" value="2800">
+      <label>Install cost — common room, total ($) <b id="v-instCom"></b></label>
+      <input type="range" id="instCom" min="2500" max="30000" step="250" value="6500">
+      <label>Landlord utilities — in-unit ($/unit/mo) <b id="v-utilIn"></b></label>
+      <input type="range" id="utilIn" min="0" max="60" step="1" value="18">
+      <label>Landlord utilities — common room ($/mo total) <b id="v-utilCom"></b></label>
+      <input type="range" id="utilCom" min="0" max="250" step="5" value="55">
+      <label>Maintenance — in-unit ($/unit/yr) <b id="v-maintIn"></b></label>
+      <input type="range" id="maintIn" min="0" max="500" step="10" value="180">
+      <label>Maintenance — common room ($/yr total) <b id="v-maintCom"></b></label>
+      <input type="range" id="maintCom" min="0" max="2000" step="25" value="600">
+      <label>Machine life (years) <b id="v-life"></b></label>
+      <input type="range" id="life" min="5" max="15" step="1" value="9">
+      <label>Days faster fill — in-unit <b id="v-daysIn"></b></label>
+      <input type="range" id="daysIn" min="0" max="21" step="1" value="6">
+      <label>Days faster fill — common room <b id="v-daysCom"></b></label>
+      <input type="range" id="daysCom" min="0" max="21" step="1" value="2">
+      <p class="note">Replacement reserve = 70% of install cost spread over machine life, charged every year on both paid roads. No-laundry is the $0 baseline — doing nothing is a real option, and it wins more often than salesmen admit.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>The Ledger — NPV Over Your Hold</h2>
+      <div id="ledger"></div>
+      <div class="rule thin"></div>
+      <div class="kv"><span>Break-even in-unit premium</span><span id="bePrem">—</span></div>
+      <div class="kv"><span>In-unit payback</span><span id="payback">—</span></div>
+      <div class="kv"><span>Common-room payback</span><span id="paybackCom">—</span></div>
+      <p class="note" id="methodNote"></p>
+    </div>
+    <div class="card">
+      <h2>Money Anatomy — Annual Net Benefit</h2>
+      <div id="bars"></div>
+      <div class="rule thin"></div>
+      <h2>Premium Sensitivity — In-Unit NPV</h2>
+      <div id="sens"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>Save &amp; Share</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input type="text" id="saveName" placeholder="Name this case — e.g. Maple St 6-plex" style="flex:1;min-width:200px">
+      <button class="btn" id="saveBtn">Save case</button>
+      <button class="btn ghost" id="copyBtn">Copy summary</button>
+    </div>
+    <div id="saved"></div>
+    <textarea id="summary" readonly></textarea>
+  </div>
+
+  <footer>The Laundry Verdict · A Bull Brew daily tool · Estimates only — get real plumbing and machine quotes before you commit. Premiums vary by market; when in doubt, ask your last three applicants what they would have paid.</footer>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ids=["units","rent","turn","hold","disc","premIn","premCom","coin","instIn","instCom","utilIn","utilCom","maintIn","maintCom","life","daysIn","daysCom"];
+const fmt=n=>{const s=n<0?"-$":"$";return s+Math.abs(Math.round(n)).toLocaleString("en-US");};
+function vals(){const o={};ids.forEach(i=>o[i]=parseFloat($(i).value));return o;}
+function annuity(rate,years){if(rate<=0)return years;return (1-Math.pow(1+rate,-years))/rate;}
+function roads(v){
+  const turnovers=v.units*v.turn/100;
+  const dailyRent=v.rent/30;
+  const ann=annuity(v.disc/100,v.hold);
+  // In-unit
+  const inGross=v.premIn*12*v.units + turnovers*v.daysIn*dailyRent;
+  const inCosts=v.utilIn*12*v.units + v.maintIn*v.units + (v.instIn*v.units*0.7)/v.life;
+  const inAnnual=inGross-inCosts;
+  const inUpfront=v.instIn*v.units;
+  const inNPV=-inUpfront + inAnnual*ann;
+  // Common room
+  const comGross=v.premCom*12*v.units + v.coin*12*v.units + turnovers*v.daysCom*dailyRent;
+  const comCosts=v.utilCom*12 + v.maintCom + (v.instCom*0.7)/v.life;
+  const comAnnual=comGross-comCosts;
+  const comNPV=-v.instCom + comAnnual*ann;
+  return {inAnnual,comAnnual,inNPV,comNPV,inUpfront,comUpfront:v.instCom,inGross,comGross,inCosts,comCosts,ann};
+}
+function breakevenPremium(v){
+  let lo=0,hi=600;
+  for(let i=0;i<50;i++){const mid=(lo+hi)/2;const t=Object.assign({},v,{premIn:mid});if(roads(t).inNPV>0)hi=mid;else lo=mid;}
+  return hi;
+}
+let last=null;
+function render(){
+  const v=vals();
+  ids.forEach(i=>{const el=$("v-"+i);if(el)el.textContent=(i==="turn"||i==="disc")?$(i).value+"%":(i==="hold"||i==="life")?$(i).value+" yr":fmt(parseFloat($(i).value));});
+  const r=roads(v); last={v,r};
+  const rows=[
+    ["No laundry (baseline)",0,0,0],
+    ["In-unit laundry",r.inUpfront,r.inAnnual,r.inNPV],
+    ["Common coin / card room",r.comUpfront,r.comAnnual,r.comNPV]
+  ];
+  const best=Math.max(0,r.inNPV,r.comNPV);
+  $("ledger").innerHTML='<table><tr><th>Road</th><th>Upfront</th><th>Net / yr</th><th>NPV</th></tr>'+
+    rows.map(x=>'<tr class="'+(x[3]===best&&best>0?"win":"")+'"><td>'+x[0]+'</td><td>'+fmt(x[1])+'</td><td>'+fmt(x[2])+'</td><td>'+fmt(x[3])+'</td></tr>').join("")+"</table>";
+  // Verdict
+  let seal,hero,sub;
+  const gap=Math.abs(r.inNPV-r.comNPV);
+  if(best<=0){seal="SKIP THE LAUNDRY";hero=fmt(best);sub="Both paid roads lose money over a "+v.hold+"-year hold at these numbers. Keep the closets, keep the cash — and revisit only if the premium tenants will actually pay rises.";}
+  else if(gap<750 && r.inNPV>0 && r.comNPV>0){seal="CLOSE CALL";hero=fmt(best);sub="The two paid roads finish within "+fmt(gap)+" of each other. Decide on plumbing reality, not spreadsheet romance: existing hookups favour in-unit, one rough-in favours the common room.";}
+  else if(r.inNPV>=r.comNPV){seal="INSTALL IN-UNIT";hero=fmt(r.inNPV);sub="In-unit laundry wins by "+fmt(gap)+" in present value. Tenants pay the most for not leaving home with a laundry basket — price the premium, do not apologise for it.";}
+  else {seal="GO COMMON ROOM";hero=fmt(r.comNPV);sub="The common room wins by "+fmt(gap)+" in present value. One room to plumb, one room to repair — and the coin tray pays you back every single week.";}
+  $("seal").textContent=seal; $("heroNum").textContent=hero; $("heroSub").textContent=sub;
+  const be=breakevenPremium(v);
+  $("bePrem").textContent=fmt(be)+"/unit/mo";
+  $("payback").textContent=r.inAnnual>0?(r.inUpfront/r.inAnnual).toFixed(1)+" yrs":"Never at these numbers";
+  $("paybackCom").textContent=r.comAnnual>0?(r.comUpfront/r.comAnnual).toFixed(1)+" yrs":"Never at these numbers";
+  $("methodNote").textContent="Method: annual net = premium rent + coin revenue + vacancy saved (turnovers × days faster × daily rent) − landlord utilities − maintenance − replacement reserve (70% of install ÷ machine life). NPV discounts that stream over "+v.hold+" years at "+v.disc+"%. Break-even premium is the smallest in-unit premium whose NPV clears $0.";
+  const maxBar=Math.max(1,Math.abs(r.inAnnual),Math.abs(r.comAnnual));
+  function bar(label,val){const pct=Math.min(100,Math.abs(val)/maxBar*100);return '<div class="bar-row"><span>'+label+'</span><div class="bar-track"><div class="bar-fill'+(val<0?" neg":"")+'" style="width:'+pct+'%"></div></div><span>'+fmt(val)+'/yr</span></div>';}
+  $("bars").innerHTML=bar("In-unit net",r.inAnnual)+bar("Common net",r.comAnnual)+bar("No laundry",0)+
+    '<p class="note">Gross in-unit benefit '+fmt(r.inGross)+'/yr against '+fmt(r.inCosts)+'/yr of utilities, maintenance and reserves. Common room: '+fmt(r.comGross)+'/yr against '+fmt(r.comCosts)+'/yr.</p>';
+  const premSteps=[0,25,50,75,100,125,150];
+  $("sens").innerHTML='<table><tr><th>In-unit premium</th><th>NPV</th><th>Verdict</th></tr>'+
+    premSteps.map(p=>{const t=Object.assign({},v,{premIn:p});const n=roads(t).inNPV;return '<tr'+(p===v.premIn?' class="win"':"")+'><td>'+fmt(p)+'/mo</td><td>'+fmt(n)+'</td><td>'+(n>0?"Pays":"Loses")+'</td></tr>';}).join("")+"</table>";
+  $("summary").value="THE LAUNDRY VERDICT — "+seal+"\n"+v.units+" units at "+fmt(v.rent)+"/mo, "+v.hold+"-yr hold.\nIn-unit: "+fmt(r.inNPV)+" NPV ("+fmt(r.inUpfront)+" upfront, "+fmt(r.inAnnual)+"/yr net).\nCommon room: "+fmt(r.comNPV)+" NPV ("+fmt(r.comUpfront)+" upfront, "+fmt(r.comAnnual)+"/yr net).\nNo laundry: $0 baseline.\nBreak-even in-unit premium: "+fmt(be)+"/unit/mo.";
+}
+ids.forEach(i=>$(i).addEventListener("input",render));
+const PRESETS={
+ "Small Duplex":{units:2,premIn:60,premCom:15,coin:30,instIn:2400,instCom:5200},
+ "Student 6-Plex":{units:6,premIn:75,premCom:25,coin:38,instIn:2800,instCom:6500},
+ "Garden 12-Unit":{units:12,premIn:85,premCom:30,coin:44,instIn:2600,instCom:8200},
+ "No Hookups — Full Rewire":{units:6,premIn:75,premCom:25,coin:38,instIn:5200,instCom:9800}
+};
+Object.keys(PRESETS).forEach(name=>{
+  const b=document.createElement("button");b.className="btn ghost small";b.textContent=name;
+  b.onclick=()=>{Object.entries(PRESETS[name]).forEach(([k,val])=>{$(k).value=val;});render();};
+  $("presets").appendChild(b);
+});
+function loadSaved(){try{return JSON.parse(localStorage.getItem("laundry-verdict")||"[]");}catch(e){return[];}}
+function drawSaved(){
+  const list=loadSaved();
+  $("saved").innerHTML=list.length?list.map((s,i)=>'<div class="saved-item"><span><b>'+s.name+'</b> — '+s.seal+' · '+s.hero+'</span><span><button class="btn ghost small" data-load="'+i+'">Load</button> <button class="btn ghost small" data-del="'+i+'">Delete</button></span></div>').join(""):'<p class="note">No saved cases yet.</p>';
+  $("saved").querySelectorAll("[data-load]").forEach(b=>b.onclick=()=>{const s=loadSaved()[+b.dataset.load];ids.forEach(i=>{if(s.v[i]!==undefined)$(i).value=s.v[i];});render();});
+  $("saved").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=loadSaved();l.splice(+b.dataset.del,1);localStorage.setItem("laundry-verdict",JSON.stringify(l));drawSaved();});
+}
+$("saveBtn").onclick=()=>{
+  const name=$("saveName").value.trim()||"Untitled case";
+  const l=loadSaved();l.push({name,v:vals(),seal:$("seal").textContent,hero:$("heroNum").textContent});
+  localStorage.setItem("laundry-verdict",JSON.stringify(l));$("saveName").value="";drawSaved();
+};
+$("copyBtn").onclick=()=>{$("summary").select();if(navigator.clipboard)navigator.clipboard.writeText($("summary").value);else document.execCommand("copy");};
+render();drawSaved();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+</script>
+</body>
+</html>
